@@ -11,14 +11,12 @@ export	HBM_LIBS		:= -lpngu -lfreetype `$(PREFIX)pkg-config freetype2 libpng --li
 
 CFLAGS		+=  $(HBM_CDEFINES)
 CXXFLAGS	+=  $(HBM_CDEFINES)
-
-# If you are already using a separate ROMFS folder, you can copy the romfs/hbm folder there.
-ROMFS       ?=  Your path to the romfs directory
+ROMFS		?=  romfs
 ```
 
 2. Include `-lhbm $(HBM_LIBS)` in `LIBS`, **before** `-lwiiuse`.
 
-3. Finally, if your homebrew project does not already use ROMFS, include the library and add the .romfs.o linkage alongside other binary file extensions.
+3. Finally, if your homebrew project does not already use libromfs-ogc, include the library and add the .romfs.o linkage alongside other binary file extensions.
 ```
 $(ROMFS_TARGET):
 	@echo ROMFS $(notdir $@)
@@ -34,3 +32,4 @@ CXXFLAGS	+=	$(ROMFS_CFLAGS)
 LIBS		+=	$(ROMFS_LIBS)
 OFILES		+=	$(ROMFS_TARGET)
 ```
+   Otherwise, you can copy the `romfs/hbm` folder over to your existing romfs directory.
